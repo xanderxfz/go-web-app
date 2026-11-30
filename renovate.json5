@@ -11,6 +11,7 @@
   configMigration: true,
   rebaseWhen: 'conflicted',
   enabledManagers: [
+    'bun',
     'github-actions',
     'gomod',
     'npm',
@@ -57,7 +58,7 @@
       automerge: true,
     },
     {
-      matchManagers: ['npm'],
+      matchManagers: ['npm', 'bun'],
       groupName: 'npm packages',
       automerge: true,
       rangeStrategy: 'bump',
