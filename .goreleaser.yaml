@@ -33,7 +33,6 @@ archives:
     wrap_in_directory: true
     files:
       - README.md
-      - static/**
 
 checksum:
   name_template: checksums.txt

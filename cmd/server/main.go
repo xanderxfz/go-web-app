@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"io/fs"
 	"log/slog"
 	"net/http"
 	"os"
@@ -9,6 +10,7 @@ import (
 	"syscall"
 	"time"
 
+	assets "go-web-app"
 	"go-web-app/internal/handlers"
 	"go-web-app/internal/middleware"
 )
@@ -24,10 +26,15 @@ func main() {
 	}))
 	slog.SetDefault(logger)
 
+	staticFS, err := fs.Sub(assets.Static, "static")
+	if err != nil {
+		slog.Error("failed to load embedded static files", "error", err)
+		os.Exit(1)
+	}
+
 	mux := http.NewServeMux()
 
-	staticFS := http.FileServer(http.Dir("static"))
-	mux.Handle("GET /static/", http.StripPrefix("/static/", staticFS))
+	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.FS(staticFS))))
 
 	mux.HandleFunc("GET /{$}", handlers.Index)
 	mux.HandleFunc("GET /about", handlers.About)

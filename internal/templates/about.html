@@ -51,24 +51,25 @@
         <div class="rounded-xl border p-8 font-mono text-sm leading-relaxed transition-colors duration-300" :class="$store.theme.dark ? 'border-white/10 bg-white/[0.02] text-white/70' : 'border-black/10 bg-black/[0.02] text-black/70'">
             <pre>
 go-web-app/
-├── cmd/server/         # Application entrypoint
-│   └── main.go
-├── internal/
-│   ├── handlers/       # HTTP request handlers
-│   │   └── handlers.go
-│   ├── middleware/      # Request middleware chain
-│   │   └── middleware.go
-│   └── templates/      # Go HTML templates
-│       ├── layout.html
-│       ├── nav.html
-│       ├── footer.html
-│       ├── index.html
-│       └── about.html
-├── static/             # Static assets
-│   ├── css/
-│   └── js/
-├── Makefile            # Build commands
-└── package.json        # Frontend dependencies</pre>
+|-- assets.go           # go:embed web assets (static/ + internal/templates/)
+|-- cmd/server/         # Application entrypoint
+|   `-- main.go
+|-- internal/
+|   |-- handlers/       # HTTP request handlers
+|   |   `-- handlers.go
+|   |-- middleware/      # Request middleware chain
+|   |   `-- middleware.go
+|   `-- templates/      # Go HTML templates (embedded)
+|       |-- layout.html
+|       |-- nav.html
+|       |-- footer.html
+|       |-- index.html
+|       `-- about.html
+|-- static/             # Static assets (embedded)
+|   |-- css/
+|   `-- js/
+|-- Taskfile.yml        # Build commands
+`-- package.json        # Frontend dependencies</pre>
         </div>
     </div>
 
