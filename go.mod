@@ -2,7 +2,7 @@ module go-web-app
 
 go 1.27
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	cel.dev/expr v0.26.0 // indirect
